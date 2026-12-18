@@ -1,0 +1,385 @@
+
+/* =========================================
+   VINTAGE BOTANICAL CALENDAR THEME
+   ========================================= */
+
+:root {
+  --bg: #F3EADD;
+  --card: #FBF6EC;
+
+  --text: #704C42;
+  --muted: #A18475;
+
+  --line: #DCC9B5;
+  --accent: #9B6264;
+
+  --rose: #B77D78;
+  --burgundy: #793F42;
+  --olive: #77734B;
+  --gold: #B99A62;
+  --brown: #80634D;
+
+  --shadow: 0 3px 12px rgba(91, 58, 43, 0.07);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #292421;
+    --card: #352D29;
+    --text: #EAD8C9;
+    --muted: #B9A193;
+    --line: #665047;
+    --accent: #BD8585;
+
+    --rose: #C18B8B;
+    --burgundy: #D7A3A0;
+    --olive: #A4A078;
+    --gold: #C6A875;
+    --brown: #C19B7C;
+
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 'Cormorant Garamond', Georgia, serif;
+  padding: 12px;
+}
+
+/* Header */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--burgundy);
+  margin: 0 8px;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #EFE2D5;
+  border-color: var(--rose);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFF9F0;
+}
+
+button.primary:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+button.danger {
+  color: #A44E50;
+  border-color: #C88D87;
+}
+
+/* Inputs */
+select,
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  width: 100%;
+  outline: none;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 2px rgba(183, 125, 120, 0.12);
+}
+
+/* Counter */
+.counter {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.filters select {
+  width: auto;
+  min-width: 105px;
+}
+
+/* Post type legend */
+.legend {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: auto;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Weekdays and calendar grid */
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.weekdays div {
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  color: var(--rose);
+  padding: 7px 0;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Calendar cells */
+.cell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 110px;
+  padding: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cell:hover {
+  border-color: var(--rose);
+}
+
+.cell.blank {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.cell.today {
+  border: 1.5px solid var(--accent);
+  background: #F3E6DF;
+}
+
+.cell.over {
+  background: #EDE0D1;
+  border-color: var(--rose);
+}
+
+/* Date heading */
+.dhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.dnum {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 0 4px;
+}
+
+/* Add post button */
+.add {
+  padding: 0 6px;
+  line-height: 18px;
+  font-size: 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+.add:hover {
+  color: var(--burgundy);
+  background: transparent;
+}
+
+/* Post chips */
+.chip {
+  color: #FFF9F0;
+  border-radius: 5px;
+  padding: 3px 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: grab;
+  user-select: none;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.chip small {
+  display: block;
+  opacity: 0.9;
+  font-size: 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.chip:active {
+  cursor: grabbing;
+}
+
+/* Status */
+#status {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+  min-height: 16px;
+}
+
+/* Modal overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 31, 25, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+  backdrop-filter: blur(3px);
+}
+
+/* Form */
+form {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  width: min(460px, 100%);
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 12px 35px rgba(70, 45, 35, 0.16);
+}
+
+form h2 {
+  margin: 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--burgundy);
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.actions .spacer {
+  flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .chip small {
+    display: none;
+  }
+
+  .chip {
+    font-size: 10px;
+    padding: 2px 3px;
+  }
+
+  .cell {
+    min-height: 70px;
+    padding: 3px;
+  }
+
+  .nav h1 {
+    min-width: 130px;
+    font-size: 19px;
+  }
+
+  .legend {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
